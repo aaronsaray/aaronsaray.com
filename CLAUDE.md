@@ -63,16 +63,35 @@ relying on it.
 
 ## Building and Verifying
 
+Run every project command through `make`. `make help` lists the
+targets, and a command needed regularly that has no target gets one
+added to the `Makefile`.
+
+```sh
+make analyze        # astro check (TypeScript)
+make lint           # ESLint, Prettier check, markdownlint; changes nothing
+make lint-fix       # applies what lint reports
+make test-browser   # build, then the Playwright tests; takes arguments
+make verify         # the gate: clean, analyze, lint, test
+```
+
+`make test-browser` hands the words after it to Playwright:
+
+* Dash flags go after `--`: `make test-browser -- --grep copy`.
+* A value with spaces, or a `name=value` word that does not start
+  with `--`, needs `ARGS="..."`, which wins over the words:
+  `make test-browser ARGS="--grep 'copy button'"`.
+* A `--flag=value` word moves to the end of the argument list.
+
 * `make verify` is the only gate: a new check goes inside it, never
   beside it, and CI runs nothing else before the deploy. It is slow, so
   it runs when Aaron asks for it or once at the end of a feature, never
   after each small edit. A small change gets the narrowest target that
-  would notice it (`make check`, `make lint`,
-  `make test ARGS="--grep copy"`), and the reply says which target ran
-  and that verify did not.
-* Every repeated command is a make target. `package.json` scripts are
-  single-tool leaves, each with a same-named target; the Makefile
-  composes them.
+  would notice it (`make analyze`, `make lint`,
+  `make test-browser -- --grep copy`), and the reply says which target
+  ran and that verify did not.
+* `package.json` scripts are single-tool leaves, each wrapped by one
+  target; the Makefile composes them.
 * `make lint-fix` formats and fixes. Never hand-format against
   Prettier. Every linter skips `src/content/`. Linters run through
   their make targets, never invoked directly.
