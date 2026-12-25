@@ -1,6 +1,6 @@
 # Voice
 
-What the proofread skill treats as Aaron's voice. One bullet per rule.
+What the blog-review skill treats as Aaron's voice. One bullet per rule.
 
 ## Never flag
 
@@ -124,7 +124,8 @@ What the proofread skill treats as Aaron's voice. One bullet per rule.
 
 * A real em dash or en dash, and curly quotes.
 * delve, crucial, seamless, leverage, tapestry, landscape.
-* "It's not about X, it's about Y" and the wider contrast frame.
+* "It's not about X, it's about Y" and the wider contrast frame
+  inside one sentence. The two-sentence "Not X. But Y." beat is his.
 * "not just X, but Y" when it recurs in one post.
 * Three parallel clauses with a rising rhythm, when they recur.
 * Additionally, Moreover, Furthermore as sentence openers.

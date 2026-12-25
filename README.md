@@ -50,8 +50,7 @@ Writes a draft dated today from `scripts/stubs/post.md` and prints its path. The
 * `<!--more-->` ends the excerpt shown on lists, in feeds, and as the meta description.
 * Body headers start at H2. The post title is the H1.
 * Link to another post by its final URL (`/2023/some-slug/`).
-* `/proofread <slug>` and `/fact-check <slug>` in Claude Code report on a post and never edit it; with no argument they take the post modified in git. `/proofread` skips the habits listed in `.claude/skills/proofread/voice.md`.
-* `/related <what you remember writing about>` prints paste-ready links to older posts. With no argument it checks its index against the posts and proposes the rows to change.
+* `/blog-review <slug>` in Claude Code reports on a post as one numbered list: fixes, claims to look up, and placeholders to fill in. Reply with numbers to act on them; nothing else changes the post. With no argument it takes the post modified in git. It skips the habits listed in `.claude/skills/blog-review/voice.md`.
 
 ### Code
 
@@ -187,7 +186,6 @@ make card
 ## Adding a Page
 
 * A new page gets a line in `ROUTES` at the top of `tests/pages/all.spec.ts`. `make verify` fails until it has one.
-* `/testing` in Claude Code loads the test rules from `.claude/skills/testing/SKILL.md`.
 
 ## Deploy
 

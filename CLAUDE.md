@@ -16,7 +16,7 @@ relying on it.
   or inside a mechanical change; frontmatter, markup, whitespace a
   linter flags, and code-block indentation (`README.md`, Code) need
   no asking. His habits, listed in
-  `.claude/skills/proofread/voice.md` with the spaced hyphen ` - `
+  `.claude/skills/blog-review/voice.md` with the spaced hyphen ` - `
   first, are never flagged or converted, in the content or in feedback
   on a draft. A draft he asks for goes into the file unmarked, under
   the em dash rule below; adding his habits is his edit. "Give me some
@@ -100,9 +100,15 @@ make verify         # the gate: clean, analyze, lint, test
 * `.npmrc` sets the supply-chain rules: a 7-day release cooldown, no
   install scripts, exact pins. Never weaken one to make an install
   work; tell Aaron.
-* **Tests live by `.claude/skills/testing/SKILL.md`**: what gets
-  tested, where a test goes, the stale cache, and port 4321. Read it
-  before running, adding, or changing one.
+* **Stale content cache.** After a change to `src/plugins/` or
+  `markdown` in `astro.config.ts`, a warm `make build` or `make test`
+  serves stale post HTML. `make verify` cleans first; while iterating,
+  `make clean` before believing an impossible result. The comment on
+  `clean` in the Makefile has the mechanism.
+* **Port 4321 in use: stop and tell Aaron.** It is almost always his
+  `make dev`. Never investigate or kill it. Say verify cannot finish
+  because a dev server holds the port, and re-run once he says it is
+  stopped.
 
 ## How the Site Works
 
@@ -118,13 +124,8 @@ make verify         # the gate: clean, analyze, lint, test
 
 ## Rules That Load by Path
 
-`.claude/rules/` holds rules that load when the Read tool opens a file
-matching their `paths:` frontmatter. They carry the same weight as
-this file. Before editing such a file reached any other way (`cat`,
-`grep`, a new file), read its rule. A rule that matters only to those
-files goes there, and a new rule file gets a line here.
-
-* `astro-templates.md`: template comments, `{" "}`, SVG and the logo,
-  same-tab links.
-* `design-and-accessibility.md`: where a style lives, the palette and
-  contrast rules, what axe cannot judge.
+`.claude/rules/` holds rules that load when the Read, Write, or Edit
+tool touches a file matching their `paths:` frontmatter. They carry
+the same weight as this file. A rule that matters only to those files
+goes there. Before changing such a file with a shell command, read its
+rule.
