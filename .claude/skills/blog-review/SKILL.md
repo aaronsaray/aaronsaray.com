@@ -3,7 +3,7 @@ name: blog-review
 description: Review of one post in src/content/blog, reported in chat. Covers proofreading, run-ons, voice, sense, code and fact checks, and placeholders to fill in. Changes the post only for the item numbers Aaron names.
 argument-hint: "[slug, title words, or path]"
 disable-model-invocation: true
-allowed-tools: Bash(git status:*), Read, Glob, Grep
+allowed-tools: Bash(git status:*), Read
 ---
 
 # Blog Review
@@ -107,10 +107,8 @@ that the code block does not define.
 anything under "Writing a Blog Post" that the post breaks is an item.
 The ones that go wrong most:
 
-* **Frontmatter:** `date` quoted and starting `YYYY-MM-DD`, every tag
-  has a file in `src/content/tags/`, no key outside the blog schema in
-  `src/content.config.ts`, and `<!--more-->` present and above the
-  first code fence.
+* **Frontmatter:** every tag has a file in `src/content/tags/`, and
+  `<!--more-->` present and above the first code fence.
 * **Headings:** the body starts at H2, a level is never skipped on the
   way down (an H4 sits under an H3), a section that belongs inside the
   one before it is one level deeper and not its sibling, and no
