@@ -10,7 +10,7 @@
   ],
   "overrides": [
     {
-      // The README opens with a centered HTML header (logo, title, badges)
+      // The README opens with a centered HTML header (logo, title, link)
       // and ends with a centered line of small print.
       "filter": ["README.md"],
       "combine": "merge",

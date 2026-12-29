@@ -9,12 +9,6 @@
 
 <p align="center">See how at <a href="https://aaronsaray.com">aaronsaray.com</a></p>
 
-<p align="center">
-  <a href="https://github.com/aaronsaray/aaronsaray.com/actions/workflows/ci.yml"><img src="https://github.com/aaronsaray/aaronsaray.com/actions/workflows/ci.yml/badge.svg?branch=main" alt="ci"></a>
-  <a href="https://aaronsaray.com"><img src="https://img.shields.io/website?url=https%3A%2F%2Faaronsaray.com&label=site" alt="site"></a>
-  <a href="https://astro.build"><img src="https://img.shields.io/github/package-json/dependency-version/aaronsaray/aaronsaray.com/astro?label=astro" alt="astro"></a>
-</p>
-
 ## Tech
 
 `make` lists every command.
