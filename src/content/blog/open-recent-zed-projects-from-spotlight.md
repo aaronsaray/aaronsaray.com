@@ -1,11 +1,10 @@
 ---
 title: "Open Recent Zed Projects from Spotlight"
-date: "2026-12-25"
+date: "2026-12-29"
 tags:
   - macos
   - scripting
   - ide-and-web-dev-tools
-draft: true
 ---
 I'm used to opening my VS Code projects with a Raycast extension. But I've been working in [Zed](https://zed.dev), too. And I'm doing that on a MacBook Neo that doesn't have Raycast on it.
 
