@@ -52,7 +52,7 @@ object, never busy.
 1. Draw the card as `<tag>.svg` in the repo root, with
    `viewBox="0 0 1200 630"`: a `rect` for the ground, then the symbol
    scaled to its rendered bounds (rendered on magenta with `sharp`
-   and trimmed), not its viewBox. Aaron looks at it there.
+   and trimmed), not its viewBox. The developer looks at it there.
 2. Once he accepts it, render it with `sharp` from `node_modules` to
    `public/images/tag/<tag>.jpg`, flattened on `night`, as
    `jpeg({ quality: 90, progressive: true, mozjpeg: true })`. Delete

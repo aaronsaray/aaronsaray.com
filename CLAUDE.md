@@ -1,17 +1,17 @@
 # CLAUDE.md
 
-aaronsaray.com: a static Astro site styled with Tailwind CSS v4, npm,
-Node pinned in `.node-version` (Vite+'s `vp` installs it). `make` lists the commands. `README.md` is
-Aaron's authoring how-to: posts, the CV, books, icons. Look Astro
-behavior up through the `astro-docs` MCP server before stating it or
-relying on it.
+aaronsaray.com: a static Astro site styled with Tailwind CSS v4, npm run
+through Vite+'s `vp`, which installs the Node pinned in `.node-version`.
+`make` lists the commands. `README.md` is the developer's authoring
+how-to: posts, the CV, books, icons. Look Astro behavior up through the
+`astro-docs` MCP server before stating it or relying on it.
 
 ## Hard Rules
 
 * **URLs never change.** Blog permalinks are `/:year/:slug/`
   (filename = slug, date's year = year). Every page and feed URL
   keeps resolving.
-* **Aaron's prose is his**: `src/content/` and the page copy in
+* **The developer's prose is his**: `src/content/` and the page copy in
   `src/pages/`, punctuation and style included. Never edit it unasked
   or inside a mechanical change; frontmatter, markup, whitespace a
   linter flags, and code-block indentation (`README.md`, Code) need
@@ -21,7 +21,7 @@ relying on it.
   on a draft. A draft he asks for goes into the file unmarked, under
   the em dash rule below; adding his habits is his edit. "Give me some
   options" gets several in chat, in his register.
-* **No em dashes in what Claude writes**: docs, comments, drafted
+* **No em dashes in what the agent writes**: docs, comments, drafted
   copy, commit messages. That covers the en dash used as one and the
   ASCII stand-ins ` - ` and ` -- `. Use a period, comma, colon, or
   parentheses.
@@ -49,7 +49,7 @@ relying on it.
 * **A guard stays only when, without it, the build or page carries on
   wrong.** One that rewords an error the platform already throws is
   cut, and so is one for a state the types rule out.
-* **`README.md` is Aaron's how-to, not a description of the site.** A
+* **`README.md` is the developer's how-to, not a description of the site.** A
   line belongs there when he would open the file to find out how to do
   something, so a new feature earns one only when it changes what he
   types. The Tech list is one bullet per high-level tool, its name
@@ -69,7 +69,7 @@ added to the `Makefile`.
 
 ```sh
 make analyze        # astro check (TypeScript)
-make lint           # ESLint, Prettier check, markdownlint; changes nothing
+make lint           # zizmor, ESLint, Prettier check, markdownlint; changes nothing
 make lint-fix       # applies what lint reports
 make test-browser   # build, then the Playwright tests; takes arguments
 make verify         # the gate: clean, analyze, lint, test
@@ -77,38 +77,39 @@ make verify         # the gate: clean, analyze, lint, test
 
 `make test-browser` hands the words after it to Playwright:
 
-* Dash flags go after `--`: `make test-browser -- --grep copy`.
-* A value with spaces, or a `name=value` word that does not start
-  with `--`, needs `ARGS="..."`, which wins over the words:
-  `make test-browser ARGS="--grep 'copy button'"`.
-* A `--flag=value` word moves to the end of the argument list.
+* No flags: type the words. `make test-browser tests/feeds.spec.ts`.
+* Any flag, or a word holding `=`, `$`, or a space: every argument
+  goes in `ARGS="..."`. `make test-browser ARGS="--grep 'copy button'"`.
+* `ARGS` given together with words stops the run.
 
 * `make verify` is the only gate: a new check goes inside it, never
   beside it, and CI runs nothing else before the deploy. It is slow, so
-  it runs when Aaron asks for it or once at the end of a feature, never
-  after each small edit. A small change gets the narrowest target that
-  would notice it (`make analyze`, `make lint`,
-  `make test-browser -- --grep copy`), and the reply says which target
-  ran and that verify did not.
+  it runs when the developer asks for it or once at the end of a
+  feature, never after each small edit. A small change gets the
+  narrowest target that would notice it (`make analyze`, `make lint`,
+  `make test-browser ARGS="--grep copy"`), and the reply says which
+  target ran and that verify did not.
 * `package.json` scripts are single-tool leaves, each wrapped by one
   target; the Makefile composes them.
 * `make lint-fix` formats and fixes. Never hand-format against
   Prettier. Every linter skips `src/content/`. Linters run through
   their make targets, never invoked directly.
 * AI tooling is project-scoped: `.mcp.json`, `.claude/settings.json`,
-  `.claude/skills/`, `.claude/rules/`. Never user-level config.
-* `.npmrc` sets the supply-chain rules: a 7-day release cooldown, no
+  `.claude/skills/`, `.claude/rules/`. Never user-level config, apart
+  from the Playwright MCP server, which the developer's user-level
+  config supplies.
+* `.npmrc` sets the supply-chain rules: a 3-day release cooldown, no
   install scripts, exact pins. Never weaken one to make an install
-  work; tell Aaron.
+  work; tell the developer.
 * **Stale content cache.** After a change to `src/plugins/` or
   `markdown` in `astro.config.ts`, a warm `make build` or `make test`
   serves stale post HTML. `make verify` cleans first; while iterating,
   `make clean` before believing an impossible result. The comment on
   `clean` in the Makefile has the mechanism.
-* **Port 4321 in use: stop and tell Aaron.** It is almost always his
-  `make dev`. Never investigate or kill it. Say verify cannot finish
-  because a dev server holds the port, and re-run once he says it is
-  stopped.
+* **Port 4321 in use: stop and tell the developer.** It is almost
+  always his `make dev`. Never investigate or kill it. Say verify
+  cannot finish because a dev server holds the port, and re-run once he
+  says it is stopped.
 
 ## How the Site Works
 

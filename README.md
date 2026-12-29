@@ -22,13 +22,15 @@
 * [Astro](https://astro.build): builds the static site.
 * [TypeScript](https://www.typescriptlang.org): type-checks the `.ts` files and every `.astro` script with `make analyze`.
 * [Tailwind CSS](https://tailwindcss.com): styling. The config is `src/styles/global.css`.
-* [Vite+](https://viteplus.dev): `vp` installs the Node pinned in `.node-version`, and the npm that ships with it.
+* [Vite+](https://viteplus.dev): `vp` runs every install and script, on the Node pinned in `.node-version`. `package.json` pins its version as `vite-plus`.
 * [Make](https://www.gnu.org/software/make/): every repeated command is a target.
 * [Prettier](https://prettier.io): formatting.
 * [ESLint](https://eslint.org): lints the JS, TS, and Astro files.
-* [Playwright](https://playwright.dev): browser tests, with [axe](https://github.com/dequelabs/axe-core) for the accessibility sweep. `make test-browser` takes Playwright arguments, dash flags after `--`: `make test-browser -- --grep copy`.
+* [zizmor](https://docs.zizmor.sh): audits the workflow and the Dependabot config inside `make lint`.
+* [Docker](https://www.docker.com): runs the zizmor image pinned in `.tools/compose.yaml`. `make lint` and `make verify` need it running.
+* [Playwright](https://playwright.dev): browser tests, with [axe](https://github.com/dequelabs/axe-core) for the accessibility sweep. `make test-browser` takes Playwright arguments, flags inside `ARGS`: `make test-browser ARGS="--grep copy"`.
 * [GitHub Actions](https://docs.github.com/actions): runs `make ci` on push; on `main`, a second job deploys the tested `dist/`.
-* [Dependabot](https://docs.github.com/code-security/dependabot): opens weekly pull requests for npm and GitHub Actions updates. The config is `.github/dependabot.yml`.
+* [Dependabot](https://docs.github.com/code-security/dependabot): opens weekly pull requests for npm, GitHub Actions, and tooling image updates. The config is `.github/dependabot.yml`.
 * [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/): hosts `dist/`, with `public/_headers` and `public/_redirects` applied at the edge.
 * [Umami](https://umami.is): page view stats, self-hosted at `ver.morebetterfaster.io`. The tag is in `src/layouts/Base.astro`.
 

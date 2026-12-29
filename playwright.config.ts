@@ -22,7 +22,7 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    command: `npm run preview -- --port ${PORT}`,
+    command: `vp run preview --port ${PORT}`,
     url: BASE_URL,
     // false: Playwright refuses to run when the port already answers.
     reuseExistingServer: false,

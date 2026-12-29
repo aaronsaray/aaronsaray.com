@@ -1,6 +1,7 @@
 # Voice
 
-What the blog-review skill treats as Aaron's voice. One bullet per rule.
+What the blog-review skill treats as the developer's voice. One bullet
+per rule.
 
 ## Never flag
 

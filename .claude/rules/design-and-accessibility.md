@@ -39,8 +39,8 @@ paths:
 
 ## Accessibility
 
-Aaron holds this site to a higher bar than the field does, and he is
-learning the subject as the site is built. Do not wait to be asked, and
+The developer holds this site to a higher bar than the field does, and
+he is learning the subject as the site is built. Do not wait to be asked, and
 do not assume he knows a rule already: say what the rule is, and why,
 when it comes up.
 

@@ -1,6 +1,6 @@
 ---
 name: blog-review
-description: Review of one post in src/content/blog, reported in chat. Covers proofreading, run-ons, voice, sense, code and fact checks, and placeholders to fill in. Changes the post only for the item numbers Aaron names.
+description: Review of one post in src/content/blog, reported in chat. Covers proofreading, run-ons, voice, sense, code and fact checks, and placeholders to fill in. Changes the post only for the item numbers the developer names.
 argument-hint: "[slug, title words, or path]"
 disable-model-invocation: true
 allowed-tools: Bash(git status:*), Read
@@ -8,8 +8,8 @@ allowed-tools: Bash(git status:*), Read
 
 # Blog Review
 
-Aaron wrote the post, often by dictation, and knows the subject. This
-is the one pass a peer would give it before it goes out: what a word
+The developer wrote the post, often by dictation, and knows the
+subject. This is the one pass a peer would give it before it goes out: what a word
 processor would have underlined, the run-ons dictation leaves behind, a
 sentence that reads as generated instead of like him, a spot where a
 reader gets lost, code that does not do what the prose says, a claim of

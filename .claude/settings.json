@@ -1,5 +1,5 @@
 {
-  "enabledMcpjsonServers": ["astro-docs", "playwright"],
+  "enabledMcpjsonServers": ["astro-docs"],
   "extraKnownMarketplaces": {
     "googlechrome": {
       "source": {

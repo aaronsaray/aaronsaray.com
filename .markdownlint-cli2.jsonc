@@ -5,7 +5,7 @@
   "gitignore": true,
   "globs": ["**/*.md"],
   "ignores": [
-    // Aaron's prose: tooling never touches it.
+    // The developer's prose: tooling never touches it.
     "src/content/**"
   ],
   "overrides": [

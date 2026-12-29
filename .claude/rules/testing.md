@@ -35,7 +35,7 @@ work.
   alignment. That pins one day's math and fails on the next redesign
   without saying anything true.
 * **Design choices.** Colors, spacing, DOM order, `alt=""`. The built
-  site is the reference and Aaron's eyes are the check.
+  site is the reference and the developer's eyes are the check.
 * **Screenshots.** A Mac baseline fails on the Ubuntu runner: the same
   font files wrap at different words under FreeType.
 * **Aria snapshots.** Every content edit fails them.

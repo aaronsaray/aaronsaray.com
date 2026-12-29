@@ -10,8 +10,8 @@ paths:
   comment ships in the page; `{/* */}`, the frontmatter, and a bundled
   `<script>` never reach the browser. `<script is:inline>` ships
   verbatim, comments included. The one comment that ships is
-  `<!--more-->` in posts: it comes from the markdown, and Aaron keeps
-  it.
+  `<!--more-->` in posts: it comes from the markdown, and the developer
+  keeps it.
 * **Never `{" "}`.** ESLint fails on it. Write a line break:
   `compressHTML: true` renders the break as a space.
 * **Never paste SVG markup into a template.** An icon is a Tabler file

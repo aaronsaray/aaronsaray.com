@@ -2,7 +2,7 @@
 
 public/
 
-# Aaron's content. Tooling never touches it.
+# The developer's content. Tooling never touches it.
 src/content/
 
 # markdownlint owns markdown.
